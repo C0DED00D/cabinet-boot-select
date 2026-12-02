@@ -1,0 +1,9 @@
+# Build output
+bin/
+obj/
+.vs/
+*.user
+
+# Personal settings and logs
+/config/boot-select.json
+/runtime/

@@ -1,0 +1,23 @@
+#!/bin/sh
+# Refuses commits that would publish personal settings, logs or binaries.
+# Install (once per clone):  copy scripts\pre-commit .git\hooks\pre-commit
+bad=0
+max=1048576
+for f in $(git diff --cached --name-only --diff-filter=AM); do
+  case "$f" in
+    runtime/*|config/boot-select.json)
+      echo "pre-commit: private file: $f"; bad=1; continue ;;
+  esac
+  lower=$(printf '%s' "$f" | tr 'A-Z' 'a-z')
+  case "$lower" in
+    *.exe|*.dll|*.lib|*.obj|*.pdb|*.zip|*.7z|*.log)
+      echo "pre-commit: file type not allowed: $f"; bad=1; continue ;;
+  esac
+  size=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+  if [ "$size" -gt "$max" ]; then echo "pre-commit: larger than 1 MB: $f"; bad=1; fi
+done
+if [ $bad -ne 0 ]; then
+  echo "pre-commit: commit refused. Unstage those files (git restore --staged <file>)."
+  exit 1
+fi
+exit 0

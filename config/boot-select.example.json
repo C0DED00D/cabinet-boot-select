@@ -1,0 +1,33 @@
+{
+  // Copy to config/boot-select.json. BootSelect (src/BootSelect, run at logon) waits until the PRIMARY display's
+  // resolution has matched one profile for stableChecks polls in a row, runs that profile's programs and exits.
+  // "run": paths relative to this folder, absolute paths, or URLs such as steam://rungameid/<app id>.
+  // "otherSizes": more primary-display sizes for the same profile (e.g. an NVIDIA DSR mode).
+  // "audioOutput": part of an output's name to make the Windows default audio output first.
+  // "keepOnTop": process names (without .exe) whose windows on other monitors are kept above the taskbar while the
+  //   game runs; a window sized to the space above the taskbar is stretched to the full monitor. BootSelect then
+  //   stays running until the game closes.
+  // timeoutMinutes 0 = wait forever.
+  "pollSeconds": 2,
+  "stableChecks": 3,
+  "timeoutMinutes": 0,
+  "profiles": [
+    {
+      "name": "racing",
+      "width": 3840,
+      "height": 2160,
+      "run": [ "C:\\path\\to\\racing-launcher\\src\\Launcher.App\\bin\\Release\\net10.0-windows\\RacingLauncher.exe" ]
+    },
+    {
+      "name": "pinball",
+      "width": 1080,
+      "height": 1920,
+      "audioOutput": "LONTIUM",
+      "keepOnTop": [ "PinballFX-Win64-Shipping" ],
+      "run": [
+        "steam://rungameid/2328760",
+        "src\\AtGamesMouse\\bin\\Release\\net10.0-windows\\AtGamesMouse.exe"
+      ]
+    }
+  ]
+}
