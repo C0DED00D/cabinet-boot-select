@@ -14,7 +14,8 @@ a row (displays can come up late or switch modes during startup), then runs that
 - `audioOutput`: part of an audio output's name; that output becomes the Windows default before anything starts.
 - `keepOnTop`: process names (without `.exe`) whose windows on a non-primary monitor are kept above the taskbar while
   the game runs, and a window sized to just the space above the taskbar is stretched to the whole monitor. Written
-  for Pinball FX's backglass and DMD windows on the backglass screen.
+  for Pinball FX's backglass and DMD windows on the backglass screen. Smaller windows are kept above bigger ones on
+  the same monitor, so the DMD stays in front of the backglass.
 - Command line: `--dry-run` (log the choice, start nothing), `--list` (log the displays), `--set-audio NAME`,
   `--keep-on-top` (only the keepOnTop watch, for a game started by hand).
 - Log: `runtime/logs/boot-select.log`.
